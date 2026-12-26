@@ -10,7 +10,7 @@ image:
   fit: contain
 ---
 
-Hồi còn đi học tuyển thì mình học cũng không giỏi phần độ thị lắm nhưng riêng cái phần dijkstra này thì mình khá thích =))) Mà bữa mình thấy trên vnoi có ra cái revision về chủ đề này mà chưa có solution cụ thể cho từng bài nên mình viết blog này để mọi người đọc vui vẻ. 
+Hồi còn đi học tuyển thì mình học cũng không giỏi phần đồ thị lắm nhưng riêng cái phần dijkstra này thì mình khá thích =))) Mà bữa mình thấy trên vnoi có ra cái revision về chủ đề này mà chưa có solution cụ thể cho từng bài nên mình viết blog này để mọi người đọc vui vẻ. 
 
 
 Trước khi đọc thì dưới đây là các link liên quan:
@@ -395,9 +395,11 @@ Tìm chi phí nhỏ nhất Hasun cần trả. Với $2 \le n \le 10^5$, $1 \le m
 Tuy nhiên nếu làm như thế nó chỉ đúng khi và chỉ khi đồ thị có đúng một đường đi ngắn nhất từ $A \to B$ thôi. Nó sẽ sai nếu có nhiều hơn 1 đường đi. Kiểu trace như thế thì bạn sẽ auto pick 1 đường đi để free trông khi đáp án thật thì phải dùng lượt free của đường đi thú 2 tối ưu hơn. 
 
 Để giải bài này đầu tiên là dijkstra từ $A, B, C, D$ để có các mảng $d_{i}$ tương ứng. Ta có nhận xét là một cạnh $u \to v$ nằm trên một đường đi ngắn nhất từ $A$ đến $B$ khi:
+
 $$
 d_{A}​[u] + w(u, v) + d_{B}​[v] = d_{A}​[B]
 $$
+
 Các cạnh thỏa điều kiện này tạo thành DAG theo thứ tự tăng của $d_A$. Gọi $f_v$ là chi phí nhỏ nhất để đi từ $C$ tới một đỉnh nào đó trên đường ngắn nhất, sau đó đi miễn phí theo các cạnh đã kích hoạt để tới $v$.
 
 - Ban đầu: $f_v = d_C[v]$.
