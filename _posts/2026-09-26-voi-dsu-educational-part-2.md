@@ -5,7 +5,7 @@ categories: [Competitive Programing, Educational DSU Contest]
 tags: [cp, graph, dsu]
 math: true
 image:
-  path: /assets/img/posts/voi-dsu-part-2.png
+  path: /assets/img/posts/dsu2.png
   alt: Educational DSU Contest Part 2
   fit: contain
 ---
