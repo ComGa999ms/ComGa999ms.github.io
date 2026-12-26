@@ -459,19 +459,19 @@ Khai báo thì đơn giản, `bitset<N> b;` với `N` là hằng số biết lú
 using namespace std;
 
 void solve() {
-    bitset<8> a(45);
-    bitset<8> b("00010110");
+    bitset<8> a(45);            // 00101101
+    bitset<8> b("00010110");    // 22
 
-    cout << (a & b) << endl;
-    cout << (a | b) << endl;
-    cout << (a ^ b) << endl;
-    cout << (a << 1) << endl;
-    cout << (~a) << endl;
+    cout << (a & b) << endl;    // 00000100
+    cout << (a | b) << endl;    // 00111111
+    cout << (a ^ b) << endl;    // 00111011
+    cout << (a << 1) << endl;   // 01011010
+    cout << (~a) << endl;       // 11010010
 
     a.set(0);
     a.reset(2);
     a.flip(3);
-    cout << a.count() << " " << a.test(1) << endl;
+    cout << a.count() << " " << a.test(1) << endl; // 2 0
 }
 
 signed main() {
@@ -1447,7 +1447,7 @@ signed main() {
 
 Bài Codeforces 914F cho xâu $s$ độ dài không quá $10^5$ và $q$ truy vấn: một là đổi ký tự tại vị trí $i$, hai là đếm số lần xâu $y$ xuất hiện trong đoạn $s[l..r]$. Cách chuẩn chắc phải dùng suffix automaton kết hợp chia block các thứ, nhưng bitset cho một lời giải ngắn hơn rất nhiều và vẫn qua được trong 6 giây.
 
-Mở 26 bitset `pos[c]`, bit $i$ bằng 1 nếu $s[i] = c$. Khi sửa ký tự thì chỉ cần `reset` bit cũ và `set` bit mới, mất $O(1)$. Với truy vấn đếm $y$ trong $[l, r]$, vị trí bắt đầu $p$ khớp $y$ khi với mọi $k$ ta có $s[p + k] = y[k]$, tức là bit $p$ của `pos[y[k]] >> k` bằng 1. Giao hết các bitset đó lại thì bit nào còn 1 là vị trí bắt đầu khớp. Cuối cùng chỉ cần đếm các vị trí bắt đầu nằm trong $[l, r - |y| + 1]$.
+Mở 26 bitset `pos[c]`, bit $i$ bằng 1 nếu $s[i] = c$. Khi sửa ký tự thì chỉ cần `reset` bit cũ và `set` bit mới, mất $O(1)$. Với truy vấn đếm $y$ trong $[l, r]$, vị trí bắt đầu $p$ khớp $y$ khi với mọi $k$ ta có $s[p + k] = y[k]$, tức là bit $p$ của `pos[y[k]] >> k` bằng 1. Giao hết các bitset đó lại thì bit nào còn 1 là vị trí bắt đầu khớp. Cuối cùng chỉ cần đếm các vị trí bắt đầu nằm trong $[l, r - \lvert y \rvert + 1]$.
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1509,9 +1509,9 @@ signed main() {
 }
 ```
 
-Giải thích nhanh chỗ đếm: `cur >> l` dồn vị trí $l$ về bit 0 nên `.count()` đếm số vị trí khớp từ $l$ trở về sau. Tương tự, `cur >> (r - len + 2)` đếm số vị trí khớp từ $r - len + 2$ trở về sau. Hiệu hai số này là số vị trí khớp trong đoạn cần tìm. Nhớ ép `(int)` trước khi trừ vì `.count()` trả về số không dấu, và nếu $|y| > r - l + 1$ thì phải in 0 luôn.
+Giải thích nhanh chỗ đếm: `cur >> l` dồn vị trí $l$ về bit 0 nên `.count()` đếm số vị trí khớp từ $l$ trở về sau. Tương tự, `cur >> (r - len + 2)` đếm số vị trí khớp từ $r - len + 2$ trở về sau. Hiệu hai số này là số vị trí khớp trong đoạn cần tìm. Nhớ ép `(int)` trước khi trừ vì `.count()` trả về số không dấu, và nếu $\lvert y \rvert > r - l + 1$ thì phải in 0 luôn.
 
-Độ phức tạp mỗi truy vấn loại 2 là $O(|y| \cdot N / 64)$. Tổng $|y|$ không quá $10^5$ nên tổng thời gian cỡ $10^5 \times 10^5 / 64 \approx 1.56 \cdot 10^8$ thao tác word, chạy trong 6 giây ổn. Cách này nhiều người gọi là brute bitset chữa cháy chứ không phải thuật toán chuẩn, nhưng code ngắn và dễ nhớ.
+Độ phức tạp mỗi truy vấn loại 2 là $O(\lvert y \rvert \cdot N / 64)$. Tổng $\lvert y \rvert$ không quá $10^5$ nên tổng thời gian cỡ $10^5 \times 10^5 / 64 \approx 1.56 \cdot 10^8$ thao tác word, chạy trong 6 giây ổn. Cách này nhiều người gọi là brute bitset chữa cháy chứ không phải thuật toán chuẩn, nhưng code ngắn và dễ nhớ.
 
 ## Tổng kết
 
@@ -1532,18 +1532,17 @@ Mấy bài đồ thị và ma trận:
 - [AtCoder Beginner Contest 258 G - Triangle](https://atcoder.jp/contests/abc258/tasks/abc258_g): bài mẫu.
 - [CSES - Reachability Queries](https://cses.fi/problemset/task/2143): đồ thị có chu trình, co SCC rồi chạy bitset trên DAG hoặc xử lý offline.
 - [Codeforces 1214G - Feeling Good](https://codeforces.com/problemset/problem/1214/G): bài khó, bảng $2000 \times 2000$ với thao tác lật đoạn, dùng bitset để tìm 4 ô thỏa mãn.
-- [VNOJ tag Bitset](https://oj.vnoi.info/tags/?tag_id=bitset): thêm mấy bài có tag bitset để luyện.
 
 Mấy bài xâu và ứng dụng khác:
 
 - [Codeforces 914F - Substrings in a String](https://codeforces.com/problemset/problem/914/F): bài mẫu ở trên.
-- [VNOI Wiki - Sàng nguyên tố](https://wiki.vnoi.info/algo/algebra/prime-sieve): có mục dùng `std::bitset` kết hợp `_Find_next` để làm sàng.
+- [VNOI Wiki - Sàng nguyên tố](https://wiki.vnoi.info/algo/algebra/prime_sieve): có mục dùng `std::bitset` kết hợp `_Find_next` để làm sàng.
 - [SPOJ - LCS0](https://www.spoj.com/problems/LCS0/): LCS với hai xâu độ dài $50000$, thử thách hơn vì `std::bitset` không có phép trừ, muốn làm phải tự viết bitset động.
 
 ## Tham khảo
 
 - [VNOI Wiki - Phép toán bit](https://wiki.vnoi.info/algo/basic/bitwise-operators)
-- [VNOI Wiki - Sàng nguyên tố (mục bitset)](https://wiki.vnoi.info/algo/algebra/prime-sieve)
+- [VNOI Wiki - Sàng nguyên tố (mục bitset)](https://wiki.vnoi.info/algo/algebra/prime_sieve)
 - [VNOI Wiki - Fun with Bits](https://wiki.vnoi.info/translate/topcoder/fun-with-bits)
 - [cp-algorithms - Bit manipulation](https://cp-algorithms.com/algebra/bit-manipulation.html)
 - [cppreference - std::bitset](https://en.cppreference.com/w/cpp/utility/bitset)
