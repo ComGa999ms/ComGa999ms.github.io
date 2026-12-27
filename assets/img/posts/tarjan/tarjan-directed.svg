@@ -16,7 +16,7 @@
   <rect x="1" y="1" width="998" height="398" rx="20" fill="#ffffff" stroke="#e3e8f0" stroke-width="2"/>
 
   <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0b2545">Directed graph: SCCs and condensation into a DAG</text>
-  <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#5b6b82">Each dashed region is a strongly connected component. Contracting each SCC into one vertex gives a DAG; parallel edges are merged.</text>
+  <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b6b82">Each dashed region is one SCC. Contracting every SCC into a vertex gives a DAG; duplicate edges are merged.</text>
 
   <text x="282" y="111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b2545">Original directed graph</text>
   <text x="791" y="111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b2545">Condensation DAG</text>

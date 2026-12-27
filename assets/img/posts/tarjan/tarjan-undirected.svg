@@ -10,7 +10,7 @@
   <rect x="1" y="1" width="998" height="398" rx="20" fill="#ffffff" stroke="#e3e8f0" stroke-width="2"/>
 
   <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0b2545">Undirected graph: bridge, articulation points and bridge tree</text>
-  <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#5b6b82">The two triangles are 2-edge-connected components. Deleting the red bridge disconnects the graph; its endpoints 3 and 4 are articulation points.</text>
+  <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#5b6b82">Each dashed region is a 2-edge-connected component. The red edge is a bridge; vertices 3 and 4 are articulation points.</text>
 
   <text x="280" y="111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b2545">Original graph</text>
   <text x="790" y="111" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0b2545">Bridge tree</text>
