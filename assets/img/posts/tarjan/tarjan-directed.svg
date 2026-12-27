@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="tj-dir-title tj-dir-desc">
+<svg width="1000" height="400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="tj-dir-title tj-dir-desc">
   <title id="tj-dir-title">Directed graph with SCCs and its condensation DAG</title>
   <desc id="tj-dir-desc">A directed graph with three strongly connected components A, B and C. Edges 1 to 2, 2 to 3, 3 to 1 form SCC A; edges 4 to 5 and 5 to 4 form SCC B; edges 6 to 7 and 7 to 6 form SCC C. Edges 3 to 4 and 5 to 6 connect the SCCs. Contracting each SCC gives the DAG A to B to C with topological order A, B, C.</desc>
   <defs>

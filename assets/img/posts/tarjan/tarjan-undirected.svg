@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="tj-und-title tj-und-desc">
+<svg width="1000" height="400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" role="img" aria-labelledby="tj-und-title tj-und-desc">
   <title id="tj-und-title">Undirected graph: bridge, articulation points and bridge tree</title>
   <desc id="tj-und-desc">Two triangles connected by a bridge. Removing the red bridge disconnects the graph; the endpoints of the bridge are articulation points. Contracting each 2-edge-connected component gives the bridge tree with two nodes and one bridge edge.</desc>
   <defs>
