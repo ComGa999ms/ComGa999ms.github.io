@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 410" role="img" aria-labelledby="tj-dfs-title tj-dfs-desc">
+  <title id="tj-dfs-title">DFS tree, tin and low values, back edge and bridge condition</title>
+  <desc id="tj-dfs-desc">DFS rooted at vertex 1. Tree edges are solid blue, back edge 3 to 1 is dashed green. tin and low are 1/1, 2/1, 3/1 and 4/4 for vertices 1 to 4. Since low[4] is greater than tin[3], edge 3-4 is a bridge; since low[4] is at least tin[3], vertex 3 is an articulation point.</desc>
+  <defs>
+    <marker id="tj-dfs-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d7ff3"/>
+    </marker>
+    <marker id="tj-dfs-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="tj-dfs-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="408" rx="20" fill="#ffffff" stroke="#e3e8f0" stroke-width="2"/>
+
+  <text x="44" y="48" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#0b2545">DFS tree, tin/low values and the bridge condition</text>
+  <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="14.5" fill="#5b6b82">Root at 1. Tree edges are solid blue, the back edge 3 → 1 is dashed green, and tin/low are computed during the DFS.</text>
+
+  <!-- DFS tree edges -->
+  <line x1="115" y1="231" x2="232" y2="149" stroke="#1d7ff3" stroke-width="2.8" stroke-linecap="round" marker-end="url(#tj-dfs-blue)"/>
+  <line x1="255" y1="161" x2="255" y2="273" stroke="#1d7ff3" stroke-width="2.8" stroke-linecap="round" marker-end="url(#tj-dfs-blue)"/>
+  <line x1="281" y1="300" x2="403" y2="300" stroke="#dc2626" stroke-width="4.2" stroke-linecap="round" marker-end="url(#tj-dfs-red)"/>
+
+  <!-- back edge 3 -> 1 -->
+  <path d="M 235,314 Q 140,368 110,266" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round" marker-end="url(#tj-dfs-green)"/>
+  <text x="150" y="370" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#16a34a">back edge 3 → 1</text>
+
+  <!-- bridge label -->
+  <rect x="302" y="255" width="100" height="23" rx="8" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="352" y="271" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#dc2626">bridge (3, 4)</text>
+
+  <!-- tree edge label -->
+  <text x="101" y="188" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#31557f">tree edge</text>
+
+  <!-- vertices -->
+  <g font-family="Consolas, Menlo, monospace" font-size="17" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <circle cx="95" cy="245" r="24" fill="#f4f8ff" stroke="#1d7ff3" stroke-width="2.6"/>
+    <text x="95" y="245" fill="#0b2545">1</text>
+
+    <circle cx="255" cy="135" r="24" fill="#f4f8ff" stroke="#1d7ff3" stroke-width="2.6"/>
+    <text x="255" y="135" fill="#0b2545">2</text>
+
+    <circle cx="255" cy="300" r="24" fill="#fff3dc" stroke="#d97706" stroke-width="2.8"/>
+    <text x="255" y="300" fill="#8a4b04">3</text>
+
+    <circle cx="430" cy="300" r="24" fill="#f4f8ff" stroke="#1d7ff3" stroke-width="2.6"/>
+    <text x="430" y="300" fill="#0b2545">4</text>
+  </g>
+
+  <!-- tin/low table -->
+  <rect x="595" y="108" width="215" height="166" rx="12" fill="#f8fbff" stroke="#d5e2f5" stroke-width="1.6"/>
+  <text x="622" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b82">v</text>
+  <text x="702" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b82">tin</text>
+  <text x="782" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#5b6b82">low</text>
+  <line x1="610" y1="147" x2="795" y2="147" stroke="#d5e2f5" stroke-width="1.4"/>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="14.5" font-weight="600" text-anchor="middle" fill="#0b2545">
+    <text x="622" y="171">1</text><text x="702" y="171">1</text><text x="782" y="171">1</text>
+    <text x="622" y="197">2</text><text x="702" y="197">2</text><text x="782" y="197">1</text>
+    <text x="622" y="223" fill="#b45309">3</text><text x="702" y="223" fill="#b45309">3</text><text x="782" y="223" fill="#b45309">1</text>
+    <text x="622" y="249">4</text><text x="702" y="249">4</text><text x="782" y="249" fill="#dc2626">4</text>
+  </g>
+
+  <!-- conditions -->
+  <rect x="595" y="288" width="365" height="43" rx="10" fill="#fff5f5" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="612" y="315" font-family="Consolas, Menlo, monospace" font-size="13.2" fill="#b91c1c">low[4] = 4 &gt; tin[3] = 3  =&gt;  (3, 4) is a bridge</text>
+
+  <rect x="595" y="341" width="365" height="43" rx="10" fill="#fff8ea" stroke="#fcd38d" stroke-width="1.5"/>
+  <text x="612" y="368" font-family="Consolas, Menlo, monospace" font-size="13.2" fill="#92400e">low[4] = 4 &gt;= tin[3] = 3  =&gt;  3 is an articulation point</text>
+
+  <!-- legend -->
+  <line x1="44" y1="388" x2="74" y2="388" stroke="#1d7ff3" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="82" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5b6b82">DFS tree edge</text>
+
+  <line x1="196" y1="388" x2="226" y2="388" stroke="#16a34a" stroke-width="2.8" stroke-dasharray="7 5" stroke-linecap="round"/>
+  <text x="234" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5b6b82">back edge</text>
+
+  <line x1="318" y1="388" x2="348" y2="388" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+  <text x="356" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5b6b82">bridge</text>
+
+  <circle cx="428" cy="388" r="8.5" fill="#fff3dc" stroke="#d97706" stroke-width="2.2"/>
+  <text x="444" y="393" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" fill="#5b6b82">articulation point</text>
+</svg>
