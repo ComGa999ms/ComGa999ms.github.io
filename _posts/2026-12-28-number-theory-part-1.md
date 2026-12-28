@@ -38,9 +38,9 @@ Từ tính chất này suy ra:
 
 ## Kiểm tra một số có phải số nguyên tố hay không
 
-### Thử chia ngây thơ
+### Duyệt tới $n$
 
-Cách đơn giản nhất là thử chia $n$ cho tất cả các số từ $2$ đến $n - 1$. Nếu không có số nào chia hết $n$ thì $n$ là số nguyên tố.
+Cách đơn giản nhất là duyệt tất cả các số từ $2$ đến $n - 1$ và kiểm tra $n$ có chia hết cho số nào không. Nếu không có số nào chia hết $n$ thì $n$ là số nguyên tố.
 
 ```cpp
 bool isPrime(int n) {
@@ -55,7 +55,7 @@ bool isPrime(int n) {
 - **Thời gian:** $O(n)$ trong trường hợp xấu nhất (khi $n$ là số nguyên tố).
 - **Bộ nhớ:** $O(1)$.
 
-### Thử chia tới $\sqrt{n}$
+### Duyệt tới $\sqrt{n}$
 
 Theo tính chất ở trên, nếu $n$ là hợp số thì nó có ước không vượt quá $\sqrt{n}$. Vì vậy chỉ cần duyệt $i$ từ $2$ đến khi $i^2 > n$.
 
@@ -78,7 +78,7 @@ bool isPrime(int n) {
 
 Mọi số nguyên tố lớn hơn $3$ đều có dạng $6k - 1$ hoặc $6k + 1$ với $k$ nguyên dương. Thật vậy, các số có dạng $6k, 6k + 2, 6k + 3, 6k + 4$ lần lượt chia hết cho $2$, $2$, $3$, $2$.
 
-Nhờ nhận xét này, sau khi xử lý riêng $2$ và $3$, ta chỉ cần thử chia $n$ cho các số $5, 7, 11, 13, 17, 19, \dots$, tức là mỗi vòng lặp tăng $6$ và kiểm tra hai giá trị $i$ và $i + 2$:
+Nhờ nhận xét này, sau khi xử lý riêng $2$ và $3$, ta chỉ cần kiểm tra $n$ có chia hết cho các số $5, 7, 11, 13, 17, 19, \dots$ hay không, tức là mỗi vòng lặp tăng $6$ và kiểm tra hai giá trị $i$ và $i + 2$:
 
 ```cpp
 bool isPrime(int n) {
@@ -96,11 +96,11 @@ bool isPrime(int n) {
 - **Thời gian:** $O(\sqrt{n})$, nhưng số phép chia chỉ khoảng $\sqrt{n} / 3$ thay vì $\sqrt{n}$, nên nhanh hơn khoảng 3 lần so với cách duyệt mọi số.
 - **Bộ nhớ:** $O(1)$.
 
-Đây là cách thường được dùng trong lập trình thi đấu khi chỉ cần kiểm tra một vài số có giá trị không quá lớn. Với các số 64-bit, thử chia tới $\sqrt{n}$ vẫn quá chậm; khi đó cần dùng kiểm tra nguyên tố xác suất như Miller–Rabin.
+Đây là cách thường được dùng trong lập trình thi đấu khi chỉ cần kiểm tra một vài số có giá trị không quá lớn. Với các số 64-bit, duyệt tới $\sqrt{n}$ vẫn quá chậm; khi đó cần dùng kiểm tra nguyên tố xác suất như Miller–Rabin.
 
 ## Sinh số nguyên tố ngây thơ
 
-Nếu cần liệt kê tất cả số nguyên tố không vượt quá $n$, cách đơn giản là duyệt từng số $i$ từ $2$ đến $n$ và kiểm tra nguyên tố bằng thử chia:
+Nếu cần liệt kê tất cả số nguyên tố không vượt quá $n$, cách đơn giản là duyệt từng số $i$ từ $2$ đến $n$ và kiểm tra nguyên tố bằng cách duyệt tới $\sqrt{i}$:
 
 ```cpp
 bool isPrime(int n) {
@@ -150,7 +150,7 @@ Ví dụ tương tác bên dưới mô phỏng sàng Eratosthenes với các s�
 
 <div class="nt-demo" id="nt-sieve">
   <div class="nt-head">Sieve of Eratosthenes</div>
-  <p class="nt-desc">Numbers 2..60. Press Next step to process each prime p up to sqrt(60) and cross out multiples starting at p². Numbers left unmarked at the end are primes.</p>
+  <p class="nt-desc">Numbers 2..60. Press Next step to move one action at a time, or Auto run to watch each prime and its multiples light up one by one. Numbers left unmarked at the end are primes.</p>
   <div class="nt-grid" id="sie-grid"></div>
   <div class="nt-legend">
     <span><i class="nt-dot gray"></i>candidate</span>
@@ -584,26 +584,28 @@ html[data-mode='dark'] .nt-demo {
       out.push({
         marked: marked.slice(),
         current: obj.current || 0,
-        newMarks: (obj.newMarks || []).slice(),
+        newMark: obj.newMark || 0,
         final: !!obj.final,
         msg: obj.msg
       });
     }
-    snap({ msg: 'Initial state. Numbers 2..60 are candidates. Press Next step to start with p = 2.' });
+    snap({ msg: 'Initial state. Numbers 2..60 are candidates. Press Next step to move one action at a time, or Auto run to watch slowly.' });
     for (var i = 2; i * i <= N; ++i) {
       if (!marked[i]) {
-        var newMarks = [];
+        snap({
+          current: i,
+          msg: 'p = ' + i + ' is prime. Next, cross out multiples of ' + i + ' starting at p² = ' + (i * i) + '.'
+        });
         for (var j = i * i; j <= N; j += i) {
           if (!marked[j]) {
             marked[j] = true;
-            newMarks.push(j);
+            snap({
+              current: i,
+              newMark: j,
+              msg: 'Mark ' + j + ' = ' + i + ' × ' + (j / i) + ' as composite.'
+            });
           }
         }
-        snap({
-          current: i,
-          newMarks: newMarks,
-          msg: 'p = ' + i + ' is prime. Cross out multiples from p² = ' + (i * i) + ': ' + newMarks.join(', ') + '.'
-        });
       }
     }
     var primes = [];
@@ -626,7 +628,7 @@ html[data-mode='dark'] .nt-demo {
         cls += f.marked[x] ? ' marked' : ' prime';
       } else if (x === f.current) {
         cls += ' current';
-      } else if (f.newMarks.indexOf(x) !== -1) {
+      } else if (x === f.newMark) {
         cls += ' newmark';
       } else if (f.marked[x]) {
         cls += ' marked';
@@ -684,9 +686,9 @@ html[data-mode='dark'] .nt-demo {
       if (idx >= frames.length - 1 && timer) {
         clearInterval(timer);
         timer = null;
-        if (!btnAuto.disabled) btnAuto.textContent = 'Auto run';
+        btnAuto.textContent = 'Auto run';
       }
-    }, 800);
+    }, 300);
   });
   btnReset.addEventListener('click', reset);
   reset();
@@ -1249,8 +1251,8 @@ Bảng so sánh thời gian và bộ nhớ của các thuật toán trong bài:
 
 | Thuật toán | Thời gian | Bộ nhớ |
 | --- | --- | --- |
-| Thử chia ngây thơ | $O(n)$ | $O(1)$ |
-| Thử chia tới $\sqrt{n}$ | $O(\sqrt{n})$ | $O(1)$ |
+| Duyệt tới $n$ | $O(n)$ | $O(1)$ |
+| Duyệt tới $\sqrt{n}$ | $O(\sqrt{n})$ | $O(1)$ |
 | $6k \pm 1$ | $O(\sqrt{n})$ (khoảng $\sqrt{n} / 3$ phép chia) | $O(1)$ |
 | Sinh số nguyên tố ngây thơ | $O(n\sqrt{n})$ | $O(1)$ nếu không lưu danh sách, $O(n)$ nếu lưu |
 | Sàng Eratosthenes | $O(n \log \log n)$ | $O(n)$ bit với `vector<bool>`, hoặc $O(n)$ byte với `bool`/`char` |
@@ -1262,7 +1264,7 @@ Bảng so sánh thời gian và bộ nhớ của các thuật toán trong bài:
 
 Một số nhận xét khi chọn thuật toán:
 
-- Kiểm tra một vài số nhỏ: dùng thử chia tới $\sqrt{n}$ hoặc $6k \pm 1$.
+- Kiểm tra một vài số nhỏ: dùng duyệt tới $\sqrt{n}$ hoặc $6k \pm 1$.
 - Cần kiểm tra nhiều số hoặc nhiều truy vấn trong phạm vi $n$ vừa phải: dùng sàng Eratosthenes; nếu cần tiết kiệm bộ nhớ thì dùng sàng số lẻ hoặc bitset.
 - Cần phân tích thừa số nguyên tố hoặc bộ nhớ không phải vấn đề: dùng sàng tuyến tính.
 - $n$ quá lớn để sàng tới $n$ nhưng chỉ cần tìm nguyên tố trên một đoạn: dùng sàng trên đoạn.
